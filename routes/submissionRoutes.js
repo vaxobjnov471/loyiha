@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const submissionController = require("../controller/submission.controller");
+const submissionController = require("../controller/submissionController");
 
 /**
  * @swagger

@@ -1,34 +1,34 @@
 const Sequelize = require("sequelize");
 const sequelize = require("../config/database");
 
-const Faculty = require("./faculties")(sequelize, Sequelize);
-const Department = require("./departments")(sequelize, Sequelize);
-const Program = require("./programs")(sequelize, Sequelize);
-const Group = require("./groups")(sequelize, Sequelize);
-const Building = require("./buildings")(sequelize, Sequelize);
-const Room = require("./rooms")(sequelize, Sequelize);
-const Teacher = require("./teachers")(sequelize, Sequelize);
-const Course = require("./courses")(sequelize, Sequelize);
-const CoursePrerequisite = require("./course_prerequisites")(sequelize, Sequelize);
-const Semester = require("./semesters")(sequelize, Sequelize);
-const Scholarship = require("./scholarships")(sequelize, Sequelize);
-const Student = require("./students")(sequelize, Sequelize);
-const StudentProfile = require("./student_profiles")(sequelize, Sequelize);
-const Parent = require("./parents")(sequelize, Sequelize);
-const StudentParent = require("./student_parents")(sequelize, Sequelize);
-const LibraryBook = require("./library_books")(sequelize, Sequelize);
-const CourseOffering = require("./course_offerings")(sequelize, Sequelize);
-const Enrollment = require("./enrollments")(sequelize, Sequelize);
-const Schedule = require("./schedules")(sequelize, Sequelize);
-const Lesson = require("./lessons")(sequelize, Sequelize);
-const Assignment = require("./assignments")(sequelize, Sequelize);
-const Attendance = require("./attendance")(sequelize, Sequelize);
-const Submission = require("./submissions")(sequelize, Sequelize);
-const Exam = require("./exams")(sequelize, Sequelize);
-const ExamResult = require("./exam_results")(sequelize, Sequelize);
-const StudentScholarship = require("./student_scholarships")(sequelize, Sequelize);
-const TuitionPayment = require("./tuition_payments")(sequelize, Sequelize);
-const BookLoan = require("./book_loans")(sequelize, Sequelize);
+const Faculty = require("./faculties.model")(sequelize, Sequelize);
+const Department = require("./departments.model")(sequelize, Sequelize);
+const Program = require("./programs.model")(sequelize, Sequelize);
+const Group = require("./groups.model")(sequelize, Sequelize);
+const Building = require("./buildings.model")(sequelize, Sequelize);
+const Room = require("./rooms.model")(sequelize, Sequelize);
+const Teacher = require("./teachers.model")(sequelize, Sequelize);
+const Course = require("./courses.model")(sequelize, Sequelize);
+const CoursePrerequisite = require("./course_prerequisites.model")(sequelize, Sequelize);
+const Semester = require("./semesters.model")(sequelize, Sequelize);
+const Scholarship = require("./scholarships.model")(sequelize, Sequelize);
+const Student = require("./students.model")(sequelize, Sequelize);
+const StudentProfile = require("./student_profiles.model")(sequelize, Sequelize);
+const Parent = require("./parents.model")(sequelize, Sequelize);
+const StudentParent = require("./student_parents.model")(sequelize, Sequelize);
+const LibraryBook = require("./library_books.model")(sequelize, Sequelize);
+const CourseOffering = require("./course_offerings.model")(sequelize, Sequelize);
+const Enrollment = require("./enrollments.model")(sequelize, Sequelize);
+const Schedule = require("./schedules.model")(sequelize, Sequelize);
+const Lesson = require("./lessons.model")(sequelize, Sequelize);
+const Assignment = require("./assignments.model")(sequelize, Sequelize);
+const Attendance = require("./attendance.model")(sequelize, Sequelize);
+const Submission = require("./submissions.model")(sequelize, Sequelize);
+const Exam = require("./exams.model")(sequelize, Sequelize);
+const ExamResult = require("./exam_results.model")(sequelize, Sequelize);
+const StudentScholarship = require("./student_scholarships.model")(sequelize, Sequelize);
+const TuitionPayment = require("./tuition_payments.model")(sequelize, Sequelize);
+const BookLoan = require("./book_loans.model")(sequelize, Sequelize);
 
 Faculty.associate(sequelize.models);
 Department.associate(sequelize.models);
@@ -88,5 +88,5 @@ module.exports = {
   StudentScholarship,
   TuitionPayment,
   BookLoan,
-  sequelize
+  sequelize,
 };

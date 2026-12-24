@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const scheduleController = require("../controller/schedule.controller");
+const scheduleController = require("../controller/scheduleController");
 
 /**
  * @swagger
@@ -20,7 +20,7 @@ const scheduleController = require("../controller/schedule.controller");
  *       content:
  *         application/json:
  *           schema:
- *             *             type: object
+ *             type: object
  *             properties:
  *               offering_id: { type: integer }
  *               room_id: { type: integer }

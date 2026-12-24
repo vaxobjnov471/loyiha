@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const studentParentController = require("../controller/studentParent.controller");
+const studentParentController = require("../controller/studentParentController");
 
 /**
  * @swagger

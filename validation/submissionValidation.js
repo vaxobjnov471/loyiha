@@ -4,10 +4,11 @@ const validateSubmission = (submission) => {
   const schema = Joi.object({
     assignment_id: Joi.number().integer().positive().required(),
     student_id: Joi.number().integer().positive().required(),
-    submitted_at: Joi.date().optional().allow(null),
+    submitted_at: Joi.date().required(),
     file_url: Joi.string().max(255).optional().allow(null, ""),
-    score: Joi.number().integer().min(0).optional().allow(null)
+    score: Joi.number().integer().min(0).optional().allow(null),
   });
+
   return schema.validate(submission);
 };
 

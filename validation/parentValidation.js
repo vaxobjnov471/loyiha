@@ -4,9 +4,10 @@ const validateParent = (parent) => {
   const schema = Joi.object({
     first_name: Joi.string().max(50).required(),
     last_name: Joi.string().max(50).required(),
-    phone_number: Joi.string().max(20).optional().allow(null, ""),
-    workplace: Joi.string().max(120).optional().allow(null, "")
+    phone_number: Joi.string().max(20).required(),
+    workplace: Joi.string().max(120).optional().allow(null, ""),
   });
+
   return schema.validate(parent);
 };
 

@@ -1,8 +1,8 @@
 {
   "name": "loyiha",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "University database REST API",
+  "main": "app.js",
   "scripts": {
     "dev": "nodemon app.js",
     "migrate:user-associations": "node migrations/add-user-association-columns.js"

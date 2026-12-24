@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const buildingController = require("../controller/building.controller");
+const buildingController = require("../controller/buildingController");
 
 /**
  * @swagger

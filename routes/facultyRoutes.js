@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const facultyController = require("../controller/faculty.controller");
+const facultyController = require("../controller/facultyController");
 
 /**
  * @swagger

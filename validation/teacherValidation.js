@@ -9,9 +9,10 @@ const validateTeacher = (teacher) => {
     academic_degree: Joi.string().max(30).optional().allow(null, ""),
     email: Joi.string().email().max(120).required(),
     phone_number: Joi.string().max(20).optional().allow(null, ""),
-    hire_date: Joi.date().optional().allow(null),
-    salary: Joi.number().precision(2).positive().optional().allow(null)
+    hire_date: Joi.date().required(),
+    salary: Joi.number().precision(2).positive().required(),
   });
+
   return schema.validate(teacher);
 };
 

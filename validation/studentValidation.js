@@ -9,9 +9,10 @@ const validateStudent = (student) => {
     gender: Joi.string().max(10).required(),
     email: Joi.string().email().max(120).required(),
     phone_number: Joi.string().max(20).optional().allow(null, ""),
-    enrolled_at: Joi.date().optional().allow(null),
-    status: Joi.string().max(20).required()
+    enrolled_at: Joi.date().required(),
+    status: Joi.string().max(20).required(),
   });
+
   return schema.validate(student);
 };
 

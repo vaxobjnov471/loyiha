@@ -1,13 +1,37 @@
 module.exports = (sequelize, DataTypes) => {
-  const Building = sequelize.define("Building", {
-    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
-    name: { type: DataTypes.STRING(80) },
-    address: { type: DataTypes.STRING(150) },
-    floors: { type: DataTypes.INTEGER }
-  });
+  const Building = sequelize.define(
+    "Building",
+    {
+      id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+      },
+      name: {
+        type: DataTypes.STRING(80),
+        allowNull: false,
+      },
+      address: {
+        type: DataTypes.STRING(150),
+        allowNull: false,
+      },
+      floors: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+    },
+    {
+      tableName: "buildings",
+      timestamps: false,
+    }
+  );
 
   Building.associate = (models) => {
-    Building.hasMany(models.Room, { foreignKey: "building_id", as: "rooms" });
+    Building.hasMany(models.Room, {
+      foreignKey: "building_id",
+      as: "rooms",
+    });
   };
+
   return Building;
 };

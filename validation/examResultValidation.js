@@ -1,13 +1,14 @@
 const Joi = require("joi");
 
-const validateExamResult = (er) => {
+const validateExamResult = (examResult) => {
   const schema = Joi.object({
     exam_id: Joi.number().integer().positive().required(),
     student_id: Joi.number().integer().positive().required(),
-    score: Joi.number().integer().min(0).required(),
-    is_retake: Joi.boolean().optional()
+    score: Joi.number().integer().min(0).optional().allow(null),
+    is_retake: Joi.boolean().optional().default(false),
   });
-  return schema.validate(er);
+
+  return schema.validate(examResult);
 };
 
 module.exports = { validateExamResult };

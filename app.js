@@ -1,12 +1,42 @@
 const express = require("express");
 const dotenv = require("dotenv");
-const { sequelize } = require("./models");
 const cors = require("cors");
+
 dotenv.config();
 
-const app = express();
-
+const { sequelize } = require("./models");
 const setupSwagger = require("./swagger/swagger");
+
+const facultyRoutes = require("./routes/facultyRoutes");
+const departmentRoutes = require("./routes/departmentRoutes");
+const programRoutes = require("./routes/programRoutes");
+const groupRoutes = require("./routes/groupRoutes");
+const buildingRoutes = require("./routes/buildingRoutes");
+const roomRoutes = require("./routes/roomRoutes");
+const teacherRoutes = require("./routes/teacherRoutes");
+const courseRoutes = require("./routes/courseRoutes");
+const coursePrerequisiteRoutes = require("./routes/coursePrerequisiteRoutes");
+const semesterRoutes = require("./routes/semesterRoutes");
+const scholarshipRoutes = require("./routes/scholarshipRoutes");
+const studentRoutes = require("./routes/studentRoutes");
+const studentProfileRoutes = require("./routes/studentProfileRoutes");
+const parentRoutes = require("./routes/parentRoutes");
+const studentParentRoutes = require("./routes/studentParentRoutes");
+const libraryBookRoutes = require("./routes/libraryBookRoutes");
+const courseOfferingRoutes = require("./routes/courseOfferingRoutes");
+const enrollmentRoutes = require("./routes/enrollmentRoutes");
+const scheduleRoutes = require("./routes/scheduleRoutes");
+const lessonRoutes = require("./routes/lessonRoutes");
+const assignmentRoutes = require("./routes/assignmentRoutes");
+const attendanceRoutes = require("./routes/attendanceRoutes");
+const submissionRoutes = require("./routes/submissionRoutes");
+const examRoutes = require("./routes/examRoutes");
+const examResultRoutes = require("./routes/examResultRoutes");
+const studentScholarshipRoutes = require("./routes/studentScholarshipRoutes");
+const tuitionPaymentRoutes = require("./routes/tuitionPaymentRoutes");
+const bookLoanRoutes = require("./routes/bookLoanRoutes");
+
+const app = express();
 
 app.use(express.json());
 app.use(
@@ -14,36 +44,6 @@ app.use(
     origin: "*",
   })
 );
-
-// Barcha route'larni chaqirish
-const facultyRoutes = require("./routes/faculty.routes");
-const departmentRoutes = require("./routes/department.routes");
-const programRoutes = require("./routes/program.routes");
-const groupRoutes = require("./routes/group.routes");
-const buildingRoutes = require("./routes/building.routes");
-const roomRoutes = require("./routes/room.routes");
-const teacherRoutes = require("./routes/teacher.routes");
-const courseRoutes = require("./routes/course.routes");
-const coursePrerequisiteRoutes = require("./routes/coursePrerequisite.routes");
-const semesterRoutes = require("./routes/semester.routes");
-const scholarshipRoutes = require("./routes/scholarship.routes");
-const studentRoutes = require("./routes/student.routes");
-const studentProfileRoutes = require("./routes/studentProfile.routes");
-const parentRoutes = require("./routes/parent.routes");
-const studentParentRoutes = require("./routes/studentParent.routes");
-const libraryBookRoutes = require("./routes/libraryBook.routes");
-const courseOfferingRoutes = require("./routes/courseOffering.routes");
-const enrollmentRoutes = require("./routes/enrollment.routes");
-const scheduleRoutes = require("./routes/schedule.routes");
-const lessonRoutes = require("./routes/lesson.routes");
-const assignmentRoutes = require("./routes/assignment.routes");
-const attendanceRoutes = require("./routes/attendance.routes");
-const submissionRoutes = require("./routes/submission.routes");
-const examRoutes = require("./routes/exam.routes");
-const examResultRoutes = require("./routes/examResult.routes");
-const studentScholarshipRoutes = require("./routes/studentScholarship.routes");
-const tuitionPaymentRoutes = require("./routes/tuitionPayment.routes");
-const bookLoanRoutes = require("./routes/bookLoan.routes");
 
 app.use("/api", facultyRoutes);
 app.use("/api", departmentRoutes);
@@ -78,8 +78,14 @@ setupSwagger(app);
 
 const PORT = process.env.PORT || 3333;
 
-sequelize.sync().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+sequelize
+  .sync()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Unable to start the server:", error.message);
+    process.exit(1);
   });
-});
